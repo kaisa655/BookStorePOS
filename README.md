@@ -35,5 +35,4 @@ La base de datos `bookstore.db` se crea automáticamente en la carpeta `database
 - `src/test`: pruebas unitarias con JUnit 5.
 - `docs`: propuesta y documento integrador.
 
-## Nota académica
-Los roles y fechas del cronograma en `docs/documento_integrador.md` deben ajustarse a los nombres reales del equipo y al calendario indicado por el profesor. El checklist debe marcarse únicamente cuando exista evidencia de que la práctica se aplicó.
+

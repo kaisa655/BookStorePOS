@@ -1,0 +1,9 @@
+com\bookstore\model\SaleItem.class
+com\bookstore\service\SaleService.class
+com\bookstore\model\Book.class
+com\bookstore\dao\SaleDao.class
+com\bookstore\service\BookService.class
+com\bookstore\ui\ConsoleMenu.class
+com\bookstore\Main.class
+com\bookstore\database\Database.class
+com\bookstore\dao\BookDao.class

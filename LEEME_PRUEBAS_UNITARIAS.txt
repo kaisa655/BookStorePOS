@@ -1,0 +1,32 @@
+PRUEBAS UNITARIAS - BOOKSTORE POS
+
+Requisitos:
+- JDK 17 o superior.
+- Maven 3.8 o superior.
+
+Ejecución desde la raíz del proyecto (donde está pom.xml):
+    mvn clean test
+
+Clases de prueba:
+- src/test/java/com/bookstore/service/SaleServiceTest.java
+- src/test/java/com/bookstore/service/BookServiceTest.java
+
+SaleServiceTest comprueba:
+- Cálculo de ventas de uno o varios libros.
+- Redondeo del importe a dos decimales.
+- Rechazo de ventas vacías, conceptos nulos, IDs inválidos,
+  cantidades no positivas y precios inválidos.
+- Rechazo de libros inexistentes o con stock insuficiente.
+- Registro cuando las existencias son suficientes.
+
+BookServiceTest comprueba:
+- Rechazo de libros nulos.
+- Validación de ISBN, título y autor obligatorios.
+- Rechazo de precios y existencias negativas.
+- Rechazo de IDs inválidos al eliminar.
+
+Mockito simula los DAO para probar la lógica de los servicios sin depender
+ni modificar los datos de la base SQLite.
+
+Las pruebas son automatizadas. Para entregar evidencia, ejecutar el comando
+anterior en el equipo y agregar una captura auténtica del resultado.

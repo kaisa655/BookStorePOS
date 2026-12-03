@@ -1,5 +1,0 @@
-# Created at 2026-11-04T15:41:10.519
-Boot Manifest-JAR contains absolute paths in classpath 'D:\BookStorePOS\target\test-classes'
-Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
-'other' has different root
-

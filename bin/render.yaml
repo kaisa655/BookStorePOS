@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: bookstore-pos
+    runtime: docker
+    plan: starter
+    healthCheckPath: /login
+    envVars:
+      - key: BOOKSTORE_DB_PATH
+        value: /var/data/bookstore.db
+    disk:
+      name: bookstore-data
+      mountPath: /var/data
+      sizeGB: 1

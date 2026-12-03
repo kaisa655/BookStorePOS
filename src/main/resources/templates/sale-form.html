@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar venta - BookStorePOS</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            color: #333;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        .descripcion {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .producto {
+            display: grid;
+            grid-template-columns: 1fr 120px auto;
+            gap: 12px;
+            align-items: end;
+            margin-bottom: 18px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button,
+        .cancelar {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .registrar {
+            background: #b22222;
+            color: white;
+        }
+
+        .agregar {
+            background: #333;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .eliminar {
+            background: #777;
+            color: white;
+        }
+
+        .cancelar {
+            display: inline-block;
+            background: #777;
+            color: white;
+            margin-left: 8px;
+        }
+
+        .error {
+            padding: 12px;
+            margin-bottom: 20px;
+            color: #a00000;
+            background: #ffe0e0;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .producto {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Registrar venta</h1>
+
+    <p class="descripcion">
+        Agrega al menos un libro e indica su cantidad.
+    </p>
+
+    <div class="error"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
+
+    <form th:action="@{/sales}" method="post" id="saleForm">
+
+        <div id="productos">
+
+            <div class="producto">
+
+                <div class="campo">
+                    <label>Selecciona un libro:</label>
+
+                    <select name="bookIds" required>
+                        <option value="">Selecciona un libro</option>
+
+                        <option th:each="book : ${books}"
+                                th:value="${book.id}"
+                                th:text="${book.title + ' - $' + #numbers.formatDecimal(book.price, 1, 2) + ' - Stock: ' + book.stock}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label>Cantidad:</label>
+
+                    <input type="number"
+                           name="quantities"
+                           min="1"
+                           value="1"
+                           required>
+                </div>
+
+                <button type="button"
+                        class="eliminar"
+                        onclick="eliminarProducto(this)">
+                    Quitar
+                </button>
+
+            </div>
+
+        </div>
+
+        <button type="button"
+                class="agregar"
+                onclick="agregarProducto()">
+            + Agregar otro libro
+        </button>
+
+        <div>
+            <button type="submit" class="registrar">
+                Registrar venta
+            </button>
+
+            <a th:href="@{/sales}" class="cancelar">
+                Cancelar
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+    function agregarProducto() {
+        const contenedor = document.getElementById("productos");
+        const original = contenedor.querySelector(".producto");
+        const nuevo = original.cloneNode(true);
+
+        nuevo.querySelector("select").selectedIndex = 0;
+        nuevo.querySelector("input").value = 1;
+
+        contenedor.appendChild(nuevo);
+    }
+
+    function eliminarProducto(boton) {
+        const contenedor = document.getElementById("productos");
+        const filas = contenedor.querySelectorAll(".producto");
+
+        if (filas.length > 1) {
+            boton.closest(".producto").remove();
+        } else {
+            alert("La venta debe contener al menos un libro.");
+        }
+    }
+</script>
+
+</body>
+</html>

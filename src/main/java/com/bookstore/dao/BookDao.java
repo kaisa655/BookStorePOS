@@ -1,5 +1,6 @@
 package com.bookstore.dao;
 
+import org.springframework.stereotype.Repository;
 import com.bookstore.database.Database;
 import com.bookstore.model.Book;
 import java.sql.*;
@@ -8,6 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 /** Operaciones CRUD de libros. */
+@Repository
 public class BookDao {
     public int insert(Book book) throws SQLException {
         String sql = "INSERT INTO books(isbn,title,author,price,stock) VALUES(?,?,?,?,?)";
@@ -82,7 +84,7 @@ public class BookDao {
     }
 
     private Book map(ResultSet rs) throws SQLException {
-        return new Book(rs.getInt("id"), rs.getString("isbn"), rs.getString("title"),
+        return new Book(rs.getInt("id"), rs.getString("title"),
                 rs.getString("author"), rs.getDouble("price"), rs.getInt("stock"));
     }
 }

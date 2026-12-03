@@ -10,22 +10,35 @@ import java.sql.Statement;
 
 /** Administra la conexión SQLite y crea el esquema inicial. */
 public final class Database {
-    private static final String DB_DIRECTORY = "database";
-    private static final String DB_URL = "jdbc:sqlite:" + DB_DIRECTORY + "/bookstore.db";
+    private static final String DB_PATH = System.getenv().getOrDefault("BOOKSTORE_DB_PATH", "database/bookstore.db");
+    private static final String DB_URL = "jdbc:sqlite:" + DB_PATH;
 
     private Database() { }
 
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(DB_URL);
+        Connection connection = DriverManager.getConnection(DB_URL);
+        try (Statement statement = connection.createStatement()) {
+            statement.execute("PRAGMA foreign_keys = ON");
+        }
+        return connection;
     }
 
     public static void initialize() {
         try {
-            Files.createDirectories(Path.of(DB_DIRECTORY));
+            Path databasePath = Path.of(DB_PATH);
+            if (databasePath.getParent() != null) Files.createDirectories(databasePath.getParent());
         } catch (IOException exception) {
             throw new IllegalStateException("No se pudo crear la carpeta de la base de datos.", exception);
         }
 
+        String users = """
+                CREATE TABLE IF NOT EXISTS users (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    username TEXT NOT NULL UNIQUE,
+                    password_hash TEXT NOT NULL,
+                    role TEXT NOT NULL DEFAULT 'USER'
+                )
+                """;
         String books = """
                 CREATE TABLE IF NOT EXISTS books (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -59,6 +72,7 @@ public final class Database {
         try (Connection connection = getConnection();
              Statement statement = connection.createStatement()) {
             statement.execute("PRAGMA foreign_keys = ON");
+            statement.execute(users);
             statement.execute(books);
             statement.execute(sales);
             statement.execute(details);
